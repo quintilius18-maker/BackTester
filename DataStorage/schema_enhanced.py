@@ -116,5 +116,3 @@ Benefits:
 ✓ Performance: Indexes on common queries
 ✓ Scalability: Ready for table partitioning
 """
-
-print(SCHEMA_COMPARISON)

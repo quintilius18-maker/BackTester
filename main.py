@@ -3,7 +3,7 @@ from DataLoader.dataLoader import load_data
 from DataValidator.dataValidator import clean_data
 from DataStorage.dataStorage import store_data
 from BacktestingEngine.backtestEngine import BacktestEngine
-from BacktestingEngine.strategy import Strategy
+from BacktestingEngine.strategy import create_strategy
 from BacktestingEngine.positionSizer import create_position_sizer
 from config import load_config
 from logging_config import get_logger
@@ -57,25 +57,24 @@ def run_backtest(config_path="config.yaml"):
         store_data(cleaned_data, ticker)
 
         # strategy object with configuration parameters
-        logger.info(f"Initializing strategy: {strategy_config.get('name', 'moving_average_crossover')}")
-        strategy = Strategy(
-            fast_window=strategy_config.get("fast_window", 20),
-            slow_window=strategy_config.get("slow_window", 50)
-        )
+        strategy = create_strategy(strategy_config)
+        logger.info("Initialized strategy: %s", strategy_config.get('name', 'moving_average_crossover'))
         signals = strategy.generate_signals(cleaned_data)
         logger.info("Generated %s non-zero signals", int((signals != 0).sum()))
 
         # Create position sizer from config
         strategy_specific_config = position_config.get(position_sizing_strategy, {})
         position_sizer = create_position_sizer(position_sizing_strategy, strategy_specific_config)
-        
+
         # run backtest and get performance metrics
         logger.info("Running backtest...")
         backtest_engine = BacktestEngine(
             initial_cash=initial_cash,
             position_sizer=position_sizer,
             commission=backtest_config.get("commission", 0.001),
-            slippage=backtest_config.get("slippage", 0.0005)
+            slippage=backtest_config.get("slippage", 0.0005),
+            stop_loss_pct=backtest_config.get("stop_loss_pct", 0.05),
+            take_profit_pct=backtest_config.get("take_profit_pct", 0.10),
         )
         metrics = backtest_engine.run_backtest(cleaned_data, signals)
         
@@ -88,8 +87,7 @@ def run_backtest(config_path="config.yaml"):
         logger.info("Profit Factor: %.2f", metrics.profit_factor)
         logger.info("Total Trades: %s", len(metrics.trades))
         
-        # Print summary to console
-        print(metrics.summary())
+        logger.info("Performance summary:\n%s", metrics.summary())
         return metrics
     
     except Exception as e:

@@ -5,8 +5,10 @@ backtest:
   initial_cash: 100000
   commission: 0.001  # 0.1% commission per trade
   slippage: 0.0005   # 0.05% slippage
-  position_sizing_strategy: "fixed_percentage"  # Options: fixed_percentage, kelly_criterion, fixed_shares
+  position_sizing_strategy: "fixed_percentage"  # Options: fixed_percentage, kelly_criterion, fixed_shares, volatility_adjusted
   risk_percent_per_trade: 0.02  # Risk 2% of account per trade
+  stop_loss_pct: 0.05  # Sell when unrealized loss exceeds 5%
+  take_profit_pct: 0.10  # Sell when unrealized gain exceeds 10%
 
 position_sizing:
   fixed_percentage:
