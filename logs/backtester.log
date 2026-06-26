@@ -278,3 +278,161 @@ LINE 11:                                 updated_at = NOW()
 2026-06-14 21:06:12,595 BacktestingEngine.performanceMetrics INFO: Performance metrics calculated: return=1.96%, sharpe=15.54, max_dd=-0.02%, win_rate=100.00%
 2026-06-14 21:06:12,610 BacktestingEngine.strategy INFO: Generating MA crossover signals with fast_window=2 slow_window=3
 2026-06-14 21:06:12,611 BacktestingEngine.strategy INFO: Generated 3 buy signals and 0 sell signals
+2026-06-26 17:32:47,675 BacktestingEngine.positionSizer INFO: Initialized FixedSharesPositionSizer with 1 shares
+2026-06-26 17:32:47,675 BacktestingEngine.backtestEngine INFO: Initialized BacktestEngine: initial_cash=100.0, position_sizer=FixedSharesPositionSizer, commission=0.1%, slippage=0.05%, stop_loss=5.0%, take_profit=10.0%
+2026-06-26 17:32:47,676 BacktestingEngine.backtestEngine INFO: Starting backtest with 5 rows and initial cash 100.0
+2026-06-26 17:32:47,677 BacktestingEngine.backtestEngine INFO: Backtest complete. Final portfolio value: 101.96, Trades executed: 1
+2026-06-26 17:32:47,678 BacktestingEngine.performanceMetrics WARNING: No losing trades, profit factor undefined
+2026-06-26 17:32:47,678 BacktestingEngine.performanceMetrics INFO: Performance metrics calculated: return=1.96%, sharpe=15.54, max_dd=-0.02%, win_rate=100.00%
+2026-06-26 17:32:47,697 BacktestingEngine.strategy INFO: Generating MA crossover signals with fast_window=2 slow_window=3
+2026-06-26 17:32:47,699 BacktestingEngine.strategy INFO: Generated 3 buy signals and 0 sell signals
+2026-06-26 17:33:35,876 BacktestingEngine.positionSizer INFO: Initialized FixedSharesPositionSizer with 1 shares
+2026-06-26 17:33:35,877 BacktestingEngine.backtestEngine INFO: Initialized BacktestEngine: initial_cash=100.0, position_sizer=FixedSharesPositionSizer, commission=0.1%, slippage=0.05%, stop_loss=5.0%, take_profit=10.0%
+2026-06-26 17:33:35,877 BacktestingEngine.backtestEngine INFO: Starting backtest with 5 rows and initial cash 100.0
+2026-06-26 17:33:35,877 BacktestingEngine.backtestEngine INFO: Backtest complete. Final portfolio value: 101.96, Trades executed: 1
+2026-06-26 17:33:35,878 BacktestingEngine.performanceMetrics WARNING: No losing trades, profit factor undefined
+2026-06-26 17:33:35,878 BacktestingEngine.performanceMetrics INFO: Performance metrics calculated: return=1.96%, sharpe=15.54, max_dd=-0.02%, win_rate=100.00%
+2026-06-26 17:33:35,892 BacktestingEngine.strategy INFO: Generating MA crossover signals with fast_window=2 slow_window=3
+2026-06-26 17:33:35,893 BacktestingEngine.strategy INFO: Generated 3 buy signals and 0 sell signals
+2026-06-26 17:36:13,022 config INFO: Loaded configuration from C:\Users\Harsh Patel\Desktop\Projects\BackTester\config.yaml
+2026-06-26 17:36:13,023 __main__ INFO: Loaded configuration from config.yaml
+2026-06-26 17:36:13,023 __main__ INFO: Starting backtesting workflow for AAPL from 2020-01-01 to 2021-01-01
+2026-06-26 17:36:13,023 __main__ INFO: Using position sizing strategy: fixed_percentage
+2026-06-26 17:36:13,023 __main__ INFO: Initial cash: $100,000.00
+2026-06-26 17:36:13,023 __main__ INFO: Loading data...
+2026-06-26 17:36:15,675 DataLoader.dataLoader INFO: Loaded 253 rows for AAPL
+2026-06-26 17:36:15,675 __main__ INFO: Cleaning data...
+2026-06-26 17:36:15,679 __main__ INFO: Storing data...
+2026-06-26 17:36:15,681 DataStorage.dataStorage INFO: Initializing PostgreSQL connection pool: 1-5
+2026-06-26 17:36:15,905 __main__ ERROR: Backtesting workflow failed: connection to server at "localhost" (::1), port 5432 failed: fe_sendauth: no password supplied
+Traceback (most recent call last):
+  File "C:\Users\Harsh Patel\Desktop\Projects\BackTester\main.py", line 57, in run_backtest
+    store_data(cleaned_data, ticker)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Harsh Patel\Desktop\Projects\BackTester\DataStorage\dataStorage.py", line 202, in store_data
+    storage.store_data(data, ticker)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\Harsh Patel\Desktop\Projects\BackTester\DataStorage\dataStorage.py", line 158, in store_data
+    self.pool.initialize()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Harsh Patel\Desktop\Projects\BackTester\DataStorage\dataStorage.py", line 44, in initialize
+    self.pool = pool.SimpleConnectionPool(
+                ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.config.minconn,
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        password=self.config.password,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Harsh Patel\AppData\Roaming\Python\Python314\site-packages\psycopg2\pool.py", line 59, in __init__
+    self._connect()
+    ~~~~~~~~~~~~~^^
+  File "C:\Users\Harsh Patel\AppData\Roaming\Python\Python314\site-packages\psycopg2\pool.py", line 63, in _connect
+    conn = psycopg2.connect(*self._args, **self._kwargs)
+  File "C:\Users\Harsh Patel\AppData\Roaming\Python\Python314\site-packages\psycopg2\__init__.py", line 135, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+psycopg2.OperationalError: connection to server at "localhost" (::1), port 5432 failed: fe_sendauth: no password supplied
+
+2026-06-26 17:36:31,727 BacktestingEngine.positionSizer INFO: Initialized FixedSharesPositionSizer with 1 shares
+2026-06-26 17:36:31,728 BacktestingEngine.backtestEngine INFO: Initialized BacktestEngine: initial_cash=100.0, position_sizer=FixedSharesPositionSizer, commission=0.1%, slippage=0.05%, stop_loss=5.0%, take_profit=10.0%
+2026-06-26 17:36:31,728 BacktestingEngine.backtestEngine INFO: Starting backtest with 5 rows and initial cash 100.0
+2026-06-26 17:36:31,728 BacktestingEngine.backtestEngine INFO: Backtest complete. Final portfolio value: 101.96, Trades executed: 1
+2026-06-26 17:36:31,729 BacktestingEngine.performanceMetrics WARNING: No losing trades, profit factor undefined
+2026-06-26 17:36:31,729 BacktestingEngine.performanceMetrics INFO: Performance metrics calculated: return=1.96%, sharpe=15.54, max_dd=-0.02%, win_rate=100.00%
+2026-06-26 17:36:31,961 BacktestingEngine.strategy INFO: Generating MA crossover signals with fast_window=2 slow_window=3
+2026-06-26 17:36:31,963 BacktestingEngine.strategy INFO: Generated 3 buy signals and 0 sell signals
+2026-06-26 17:36:42,545 BacktestingEngine.positionSizer INFO: Initialized FixedSharesPositionSizer with 1 shares
+2026-06-26 17:36:42,545 BacktestingEngine.backtestEngine INFO: Initialized BacktestEngine: initial_cash=100.0, position_sizer=FixedSharesPositionSizer, commission=0.1%, slippage=0.05%, stop_loss=5.0%, take_profit=10.0%
+2026-06-26 17:36:42,546 BacktestingEngine.backtestEngine INFO: Starting backtest with 5 rows and initial cash 100.0
+2026-06-26 17:36:42,546 BacktestingEngine.backtestEngine INFO: Backtest complete. Final portfolio value: 101.96, Trades executed: 1
+2026-06-26 17:36:42,546 BacktestingEngine.performanceMetrics WARNING: No losing trades, profit factor undefined
+2026-06-26 17:36:42,546 BacktestingEngine.performanceMetrics INFO: Performance metrics calculated: return=1.96%, sharpe=15.54, max_dd=-0.02%, win_rate=100.00%
+2026-06-26 17:36:42,550 DataStorage.dataStorage WARNING: Database initialization failed for AAPL (continuing without storage): database unavailable
+Traceback (most recent call last):
+  File "C:\Users\Harsh Patel\Desktop\Projects\BackTester\DataStorage\dataStorage.py", line 159, in store_data
+    self.pool.initialize()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Harsh Patel\Desktop\Projects\BackTester\tests\test_data_storage.py", line 10, in fail_initialize
+    raise RuntimeError("database unavailable")
+RuntimeError: database unavailable
+2026-06-26 17:36:42,566 BacktestingEngine.strategy INFO: Generating MA crossover signals with fast_window=2 slow_window=3
+2026-06-26 17:36:42,567 BacktestingEngine.strategy INFO: Generated 3 buy signals and 0 sell signals
+2026-06-26 17:36:47,829 config INFO: Loaded configuration from C:\Users\Harsh Patel\Desktop\Projects\BackTester\config.yaml
+2026-06-26 17:36:47,829 __main__ INFO: Loaded configuration from config.yaml
+2026-06-26 17:36:47,829 __main__ INFO: Starting backtesting workflow for AAPL from 2020-01-01 to 2021-01-01
+2026-06-26 17:36:47,829 __main__ INFO: Using position sizing strategy: fixed_percentage
+2026-06-26 17:36:47,829 __main__ INFO: Initial cash: $100,000.00
+2026-06-26 17:36:47,830 __main__ INFO: Loading data...
+2026-06-26 17:36:48,283 DataLoader.dataLoader INFO: Loaded 253 rows for AAPL
+2026-06-26 17:36:48,284 __main__ INFO: Cleaning data...
+2026-06-26 17:36:48,288 __main__ INFO: Storing data...
+2026-06-26 17:36:48,289 DataStorage.dataStorage INFO: Initializing PostgreSQL connection pool: 1-5
+2026-06-26 17:36:48,328 DataStorage.dataStorage WARNING: Database initialization failed for AAPL (continuing without storage): connection to server at "localhost" (::1), port 5432 failed: fe_sendauth: no password supplied
+Traceback (most recent call last):
+  File "C:\Users\Harsh Patel\Desktop\Projects\BackTester\DataStorage\dataStorage.py", line 159, in store_data
+    self.pool.initialize()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Harsh Patel\Desktop\Projects\BackTester\DataStorage\dataStorage.py", line 44, in initialize
+    self.pool = pool.SimpleConnectionPool(
+                ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.config.minconn,
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        password=self.config.password,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Harsh Patel\AppData\Roaming\Python\Python314\site-packages\psycopg2\pool.py", line 59, in __init__
+    self._connect()
+    ~~~~~~~~~~~~~^^
+  File "C:\Users\Harsh Patel\AppData\Roaming\Python\Python314\site-packages\psycopg2\pool.py", line 63, in _connect
+    conn = psycopg2.connect(*self._args, **self._kwargs)
+  File "C:\Users\Harsh Patel\AppData\Roaming\Python\Python314\site-packages\psycopg2\__init__.py", line 135, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+psycopg2.OperationalError: connection to server at "localhost" (::1), port 5432 failed: fe_sendauth: no password supplied
+
+2026-06-26 17:36:48,330 __main__ INFO: Initialized strategy: moving_average_crossover
+2026-06-26 17:36:48,330 BacktestingEngine.strategy INFO: Generating MA crossover signals with fast_window=20 slow_window=50
+2026-06-26 17:36:48,332 BacktestingEngine.strategy INFO: Generated 147 buy signals and 57 sell signals
+2026-06-26 17:36:48,332 __main__ INFO: Generated 204 non-zero signals
+2026-06-26 17:36:48,332 BacktestingEngine.positionSizer INFO: Initialized FixedPercentagePositionSizer with 2.0% risk
+2026-06-26 17:36:48,332 __main__ INFO: Running backtest...
+2026-06-26 17:36:48,332 BacktestingEngine.backtestEngine INFO: Initialized BacktestEngine: initial_cash=100000, position_sizer=FixedPercentagePositionSizer, commission=0.1%, slippage=0.05%, stop_loss=5.0%, take_profit=10.0%
+2026-06-26 17:36:48,332 BacktestingEngine.backtestEngine INFO: Starting backtest with 253 rows and initial cash 100000
+2026-06-26 17:36:48,340 BacktestingEngine.backtestEngine INFO: Backtest complete. Final portfolio value: 129858.10, Trades executed: 11
+2026-06-26 17:36:48,340 BacktestingEngine.performanceMetrics INFO: Performance metrics calculated: return=29.86%, sharpe=2.62, max_dd=-10.94%, win_rate=72.73%
+2026-06-26 17:36:48,340 __main__ INFO: Backtest complete. Performance metrics:
+2026-06-26 17:36:48,341 __main__ INFO: Total Return: 29.86%
+2026-06-26 17:36:48,341 __main__ INFO: Sharpe Ratio: 2.62
+2026-06-26 17:36:48,341 __main__ INFO: Max Drawdown: -10.94%
+2026-06-26 17:36:48,341 __main__ INFO: Win Rate: 72.73%
+2026-06-26 17:36:48,341 __main__ INFO: Profit Factor: 3.80
+2026-06-26 17:36:48,341 __main__ INFO: Total Trades: 11
+2026-06-26 17:36:48,341 __main__ INFO: Performance summary:
+
+        ========== PERFORMANCE SUMMARY ==========
+        Total Return:        29.86%
+        Sharpe Ratio:         2.62
+        Max Drawdown:       -10.94%
+        Win Rate:            72.73%
+        Profit Factor:        3.80
+        Total Trades:           11
+        ========================================
+        
+2026-06-26 17:37:09,363 BacktestingEngine.positionSizer INFO: Initialized FixedSharesPositionSizer with 1 shares
+2026-06-26 17:37:09,363 BacktestingEngine.backtestEngine INFO: Initialized BacktestEngine: initial_cash=100.0, position_sizer=FixedSharesPositionSizer, commission=0.1%, slippage=0.05%, stop_loss=5.0%, take_profit=10.0%
+2026-06-26 17:37:09,363 BacktestingEngine.backtestEngine INFO: Starting backtest with 5 rows and initial cash 100.0
+2026-06-26 17:37:09,364 BacktestingEngine.backtestEngine INFO: Backtest complete. Final portfolio value: 101.96, Trades executed: 1
+2026-06-26 17:37:09,364 BacktestingEngine.performanceMetrics WARNING: No losing trades, profit factor undefined
+2026-06-26 17:37:09,364 BacktestingEngine.performanceMetrics INFO: Performance metrics calculated: return=1.96%, sharpe=15.54, max_dd=-0.02%, win_rate=100.00%
+2026-06-26 17:37:09,367 DataStorage.dataStorage WARNING: Database initialization failed for AAPL (continuing without storage): database unavailable
+Traceback (most recent call last):
+  File "C:\Users\Harsh Patel\Desktop\Projects\BackTester\DataStorage\dataStorage.py", line 159, in store_data
+    self.pool.initialize()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Harsh Patel\Desktop\Projects\BackTester\tests\test_data_storage.py", line 10, in fail_initialize
+    raise RuntimeError("database unavailable")
+RuntimeError: database unavailable
+2026-06-26 17:37:09,388 BacktestingEngine.strategy INFO: Generating MA crossover signals with fast_window=2 slow_window=3
+2026-06-26 17:37:09,390 BacktestingEngine.strategy INFO: Generated 3 buy signals and 0 sell signals

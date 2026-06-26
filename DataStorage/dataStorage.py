@@ -128,6 +128,11 @@ class DataStorage:
                     ON stock_prices(ticker, date)
                 """)
 
+                cur.execute("""
+                    CREATE INDEX IF NOT EXISTS idx_stock_prices_date_ticker
+                    ON stock_prices(date, ticker)
+                """)
+
                 conn.commit()
                 logger.info("Schema verified and indexes created")
 
@@ -150,8 +155,17 @@ class DataStorage:
             logger.warning("No data to store for %s", ticker)
             return
 
-        self.pool.initialize()
-        self.initialize_schema()
+        try:
+            self.pool.initialize()
+            self.initialize_schema()
+        except Exception as exc:
+            logger.warning(
+                "Database initialization failed for %s (continuing without storage): %s",
+                ticker,
+                exc,
+                exc_info=True,
+            )
+            return
 
         rows = self._prepare_data(data, ticker)
         if not rows:

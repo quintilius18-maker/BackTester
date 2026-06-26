@@ -1,25 +1,38 @@
 # BackTester
 
-A modular Python backtesting engine for equities that supports:
-- YAML-driven configuration for parameter flexibility
-- Multiple position sizing strategies
-- Strategy abstraction and signal generation
-- Stop-loss and take-profit risk controls
-- Structured logging with console and rotating file output
+BackTester is a modular Python backtesting engine for equities. It combines data loading, validation, storage, strategy evaluation, risk-managed trade execution, and performance analysis into a single workflow.
+
+## Final version highlights
+
+The final version includes:
+- YAML-driven configuration for repeatable experiments without changing code
+- Multiple position sizing strategies, including fixed percentage, Kelly criterion, fixed shares, and volatility-adjusted sizing
+- Strategy abstraction for signal generation and trade decision-making
+- Risk controls such as stop-loss and take-profit exits
+- Structured logging with console and file output
 - PostgreSQL storage with connection pooling and schema resilience
-- Comprehensive performance metrics reporting
+- Performance metrics such as total return, Sharpe ratio, max drawdown, win rate, and profit factor
+- Automated tests and Docker support for easier execution
 
-## What this project includes
+## Optimizations included in the final version
 
-### Core enhancements
+- Added strategic database indexes to accelerate ticker and date-based queries
+- Implemented connection pooling to reduce repeated database connection overhead
+- Used bulk upserts for faster storage of historical market data
+- Added resilient schema handling so older table layouts continue to work
+- Centralized configuration to speed up experimentation and reduce code churn
+- Added structured logging to make debugging and auditing faster
+
+## Project structure
+
 - `config.py`: centralized YAML configuration loader with dot-path access and environment variable substitution
-- `BacktestingEngine/strategy.py`: abstract strategy base plus moving average, momentum, and mean reversion implementations
-- `BacktestingEngine/positionSizer.py`: fixed percentage, Kelly criterion, fixed shares, and volatility-adjusted sizing
-- `BacktestingEngine/backtestEngine.py`: portfolio simulation with commission, slippage, stop-loss, take-profit, and performance metrics
-- `BacktestingEngine/performanceMetrics.py`: total return, Sharpe ratio, max drawdown, win rate, and profit factor
-- `DataLoader/dataLoader.py`: input validation, date parsing, retries, and logging
-- `DataStorage/dataStorage.py`: PostgreSQL connection pooling, schema initialization, index creation, and resilient upsert storage
-- `logging_config.py`: structured logging that writes both to console and `logs/backtester.log`
+- `BacktestingEngine/strategy.py`: strategy abstraction and signal generators
+- `BacktestingEngine/positionSizer.py`: position sizing implementations
+- `BacktestingEngine/backtestEngine.py`: portfolio simulation, commissions, slippage, and exits
+- `BacktestingEngine/performanceMetrics.py`: performance calculations and reporting
+- `DataLoader/dataLoader.py`: input validation, parsing, retries, and logging
+- `DataStorage/dataStorage.py`: PostgreSQL storage, pooling, indexing, and schema management
+- `logging_config.py`: structured logging setup
 
 ## How to run
 
@@ -35,13 +48,13 @@ pip install -r requirements.txt
 python main.py
 ```
 
-3. Run with a different config
+3. Run a different configuration
 
 ```bash
 docker compose run --rm app python main.py --config config_volatility.yaml
 ```
 
-4. Use custom configuration
+4. Use a custom configuration file
 
 ```bash
 cp config.yaml my_config.yaml
@@ -50,22 +63,22 @@ python main.py --config my_config.yaml
 
 ## Configuration
 
-The main `config.yaml` contains all of the project parameters:
-- `backtest`: initial cash, commission, slippage, stop-loss, take-profit, and selected position sizing strategy
-- `strategy`: algorithm selection and strategy-specific parameters like fast/slow moving averages
-- `data`: ticker symbol and backtest date range
-- `database`: PostgreSQL connection settings and pool sizing
-- `logging`: log level, file location, and rotation settings
+The main `config.yaml` file contains the core runtime settings:
+- `backtest`: initial cash, commissions, slippage, stop-loss, take-profit, and selected sizing strategy
+- `strategy`: strategy name and its parameters
+- `data`: ticker and date range
+- `database`: PostgreSQL connection settings and pool size
+- `logging`: log level and file rotation settings
 
 ## Useful config variants
 
-- `config_conservative.yaml`: fixed shares strategy for stable execution
-- `config_kelly.yaml`: Kelly criterion sizing for adaptive risk-taking
+- `config_conservative.yaml`: fixed-shares sizing for simpler execution
+- `config_kelly.yaml`: Kelly criterion sizing for adaptive risk management
 - `config_volatility.yaml`: volatility-adjusted sizing for regime-aware trade sizing
 
 ## Testing
 
-Run the project tests with:
+Run the test suite with:
 
 ```bash
 python -m pytest -q
@@ -73,7 +86,7 @@ python -m pytest -q
 
 ## Notes
 
-- The engine now logs errors, warnings, and audit-relevant messages instead of using `print()`
-- Performance summaries are logged and can be captured in `logs/backtester.log`
-- The configuration framework allows multiple backtests without code changes
-- The database module now supports pooling and handles legacy table schemas gracefully
+- The engine logs warnings and audit-relevant events instead of relying on `print()` output
+- Performance summaries are written to the log stream and can be reviewed in `logs/backtester.log`
+- The configuration framework supports multiple backtests without code changes
+- The storage layer gracefully handles missing or legacy schema elements
